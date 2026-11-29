@@ -1,0 +1,36 @@
+# Write ONE natural request per row in the last column, as you would say it to a shop assistant.
+# HARD ROUND: in at least 20 of the 30 rows, change your mind or add something while speaking. Mix the styles:
+#   a wrong value first, then a fix ("black, no wait, grey"); a size or budget changed at the end; something added late ("oh and also...");
+#   "not X, Y"; a typo or two; numbers as words, "2k" or "1,500/-"; Hindi-English. The FINAL meaning must match the row.
+# Mention every value in the row. Do not edit the first six columns. Do not look at incparse.py or the dev file.
+id	category	colour	size	brand	max_price	your_request
+h11-000	caps	navy		Loomsy	800	
+h11-001	shirts	pink	XS	Tanaro	3000	
+h11-002	t-shirts	maroon	S	Northweft	700	
+h11-003	sneakers	navy	7	Loomsy	6000	
+h11-004	track pants	grey	S	Strydo	1200	
+h11-005	shirts	black	M	Northweft	1200	
+h11-006	running shoes	grey	7	Strydo	9000	
+h11-007	running shoes	navy	6	Zentrail	6000	
+h11-008	running shoes	black	8	Pacevo	4500	
+h11-009	hoodies	navy	L	Pacevo	2500	
+h11-010	dresses	black	XS	Loomsy	3500	
+h11-011	kurtas	yellow	XL	Mehrin	1000	
+h11-012	sandals	grey	6	Urbanyx	800	
+h11-013	kurtas	beige	S	Kesar Loom	800	
+h11-014	sandals	olive	6	Urbanyx	900	
+h11-015	dresses	yellow	S	Mehrin	4000	
+h11-016	dresses	maroon	XS	Tanaro	1800	
+h11-017	kurtas	blue	M	Kesar Loom	3000	
+h11-018	sneakers	beige	10	Pacevo	3500	
+h11-019	track pants	grey	L	Zentrail	1800	
+h11-020	running shoes	grey	11	Strydo	9000	
+h11-021	running shoes	green	8	Strydo	6000	
+h11-022	jeans	navy	30	Urbanyx	2000	
+h11-023	track pants	grey	L	Strydo	1200	
+h11-024	sneakers	white	11	Kudova	9000	
+h11-025	jeans	blue	36	Northweft	2500	
+h11-026	kurtas	maroon	XS	Tanaro	1500	
+h11-027	hoodies	black	S	Urbanyx	1500	
+h11-028	sandals	black	7	Kudova	800	
+h11-029	shirts	olive	XS	Loomsy	2000	

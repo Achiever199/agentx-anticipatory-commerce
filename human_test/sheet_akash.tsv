@@ -1,0 +1,35 @@
+# Write ONE natural request per row in the last column, as you would say it to a shop assistant.
+# Mention every value in the row (category, colour, size if given, brand, budget). Use your own words, Hindi-English is welcome.
+# You may add a correction ("no wait...") or a late extra ("oh and also...") but the FINAL meaning must match the row.
+# Do not copy phrasing from the README or dev file. Do not edit the first six columns.
+id	category	colour	size	brand	max_price	your_request
+h1-000	backpacks	grey		Packwise	1200	
+h1-001	jackets	olive	L	Urbanyx	1800	
+h1-002	sandals	navy	7	Kudova	4000	
+h1-003	running shoes	red	9	Pacevo	4500	
+h1-004	running shoes	navy	7	Strydo	9000	
+h1-005	dresses	black	XL	Mehrin	1800	
+h1-006	sandals	black	10	Kudova	900	
+h1-007	running shoes	black	9	Pacevo	4000	
+h1-008	running shoes	blue	7	Pacevo	5000	
+h1-009	running shoes	white	7	Kudova	5000	
+h1-010	running shoes	red	10	Pacevo	5000	
+h1-011	jackets	brown	M	Northweft	4000	
+h1-012	kurtas	blue	XL	Kesar Loom	3000	
+h1-013	sandals	black	8	Strydo	700	
+h1-014	kurtas	white	XL	Mehrin	900	
+h1-015	hoodies	black	S	Urbanyx	2000	
+h1-016	watches	silver		Horavo	3000	
+h1-017	running shoes	red	8	Strydo	3000	
+h1-018	dresses	navy	S	Mehrin	1500	
+h1-019	shirts	white	XL	Loomsy	2000	
+h1-020	watches	brown		Tikkra	5000	
+h1-021	shirts	olive	L	Loomsy	3500	
+h1-022	running shoes	black	7	Pacevo	4500	
+h1-023	sneakers	navy	11	Loomsy	5000	
+h1-024	track pants	navy	S	Strydo	1500	
+h1-025	shirts	beige	M	Northweft	1800	
+h1-026	watches	gold		Tikkra	2500	
+h1-027	running shoes	red	7	Strydo	6000	
+h1-028	dresses	red	S	Tanaro	1500	
+h1-029	kurtas	maroon	XXL	Tanaro	1800	

@@ -1,0 +1,35 @@
+# Write ONE natural request per row in the last column, as you would say it to a shop assistant.
+# Mention every value in the row (category, colour, size if given, brand, budget). Use your own words, Hindi-English is welcome.
+# You may add a correction ("no wait...") or a late extra ("oh and also...") but the FINAL meaning must match the row.
+# Do not copy phrasing from the README or dev file. Do not edit the first six columns.
+id	category	colour	size	brand	max_price	your_request
+h2-000	sneakers	beige	9	Loomsy	2500	
+h2-001	shirts	blue	L	Northweft	2500	
+h2-002	hoodies	navy	S	Urbanyx	1800	
+h2-003	running shoes	navy	6	Zentrail	9000	
+h2-004	shirts	black	XL	Northweft	1000	
+h2-005	kurtas	maroon	L	Tanaro	1200	
+h2-006	running shoes	red	7	Pacevo	4500	
+h2-007	caps	beige		Loomsy	800	
+h2-008	jackets	olive	XL	Urbanyx	2000	
+h2-009	shirts	olive	XL	Loomsy	3500	
+h2-010	shirts	navy	L	Loomsy	1800	
+h2-011	dresses	maroon	M	Tanaro	1200	
+h2-012	shirts	white	XXL	Loomsy	1800	
+h2-013	jackets	brown	S	Zentrail	5000	
+h2-014	track pants	black	L	Strydo	1500	
+h2-015	dresses	maroon	S	Loomsy	1500	
+h2-016	kurtas	beige	L	Kesar Loom	800	
+h2-017	watches	silver		Horavo	3500	
+h2-018	sneakers	navy	6	Loomsy	9000	
+h2-019	running shoes	white	6	Kudova	4500	
+h2-020	sandals	brown	10	Urbanyx	3000	
+h2-021	jeans	navy	32	Northweft	1800	
+h2-022	wallets	black		Carrafel	700	
+h2-023	dresses	black	L	Mehrin	1200	
+h2-024	jeans	navy	34	Urbanyx	2000	
+h2-025	running shoes	white	9	Strydo	2500	
+h2-026	shirts	white	M	Loomsy	1800	
+h2-027	running shoes	navy	6	Kudova	2000	
+h2-028	t-shirts	grey	M	Pacevo	1200	
+h2-029	running shoes	navy	9	Kudova	2000	

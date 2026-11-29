@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuronexus | Anticipatory Commerce Agent</title>
+<style>
+:root{--bg:#0b1220;--card:#121c33;--card2:#172443;--line:#243557;--text:#e6edf7;--mute:#93a3c1;--acc:#4f8cff;--good:#2fd08a;--warn:#f5b942;--bad:#ff5d6c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 600px at 20% -10%,#17305e 0%,var(--bg) 55%);color:var(--text);min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 28px;border-bottom:1px solid var(--line);background:rgba(11,18,32,.7);backdrop-filter:blur(6px);position:sticky;top:0;z-index:5}
+.brand h1{margin:0;font-size:20px;letter-spacing:.2px}
+.brand p{margin:2px 0 0;color:var(--mute);font-size:13px}
+nav{display:flex;gap:6px}
+nav button{background:transparent;border:1px solid var(--line);color:var(--mute);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:22px 24px 60px}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:13px;letter-spacing:.9px;text-transform:uppercase;color:var(--mute);font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#req{flex:1;min-width:260px;background:#0d1730;border:1px solid var(--line);color:var(--text);padding:14px 16px;border-radius:12px;font-size:17px;outline:none}
+#req:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(79,140,255,.25)}
+button.primary{background:var(--acc);border:0;color:#fff;padding:13px 20px;border-radius:12px;font-size:16px;cursor:pointer;font-weight:600}
+button.primary:hover{filter:brightness(1.1)}
+button.mic{background:#0d1730;border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:12px;font-size:18px;cursor:pointer}
+button.mic.rec{background:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,93,108,.18)}}
+.ex{margin-top:12px}
+.ex button{background:#0d1730;border:1px solid var(--line);color:var(--mute);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:13px;margin:0 6px 6px 0}
+.ex button:hover{color:var(--text);border-color:var(--acc)}
+.opts{margin-top:10px;color:var(--mute);font-size:13px;gap:18px}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.opts input[type=range]{width:120px}
+#words{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.w{padding:8px 12px;border-radius:10px;background:#0d1730;border:1px solid var(--line);font-size:16px;animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(6px) scale(.9);opacity:0}}
+.w.cur{border-color:var(--acc);box-shadow:0 0 0 2px rgba(79,140,255,.35)}
+.w.commit{background:rgba(47,208,138,.18);border-color:var(--good);color:#c9ffe6;font-weight:600}
+.w.saved{opacity:.55;border-style:dashed;border-color:var(--good)}
+.lanes{margin-top:16px;display:grid;gap:8px}
+.lane{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.track{position:relative;height:12px;border-radius:999px;background:#0d1730;border:1px solid var(--line)}
+.dot{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;transform:translateX(-50%);transition:left .35s}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:700px){.slots{grid-template-columns:repeat(2,1fr)}}
+.slot{background:#0d1730;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:74px}
+.slot small{display:block;color:var(--mute);font-size:11px;letter-spacing:.8px;text-transform:uppercase}
+.slot b{display:block;margin-top:6px;font-size:18px;word-break:break-word}
+.slot.empty b{color:#3a4c75;font-weight:400}
+.slot.flash{animation:flash .9s}
+@keyframes flash{0%{background:rgba(79,140,255,.45)}100%{background:#0d1730}}
+.gauge{position:relative;height:26px;border-radius:999px;background:#0d1730;border:1px solid var(--line);overflow:hidden}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--mute);transition:width .35s,background .35s}
+.gauge u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--warn);left:95%}
+.gnum{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--mute)}
+#conf{font-size:30px;font-weight:700;margin:6px 0 2px}
+#why{margin:10px 0;padding:10px 12px;border-radius:10px;background:#0d1730;border:1px solid var(--line);font-size:14px;line-height:1.4;min-height:44px}
+.flags{display:flex;gap:6px;flex-wrap:wrap}
+.flag{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.flag.on{background:rgba(245,185,66,.16);border-color:var(--warn);color:#ffe3a3}
+.verdict{display:inline-block;padding:8px 14px;border-radius:999px;font-weight:700;font-size:15px;margin-bottom:12px}
+.v-early{background:rgba(47,208,138,.18);color:#9ff0c9;border:1px solid var(--good)}
+.v-late{background:rgba(245,185,66,.15);color:#ffe3a3;border:1px solid var(--warn)}
+.v-wrong{background:rgba(255,93,108,.18);color:#ffb3bb;border:1px solid var(--bad)}
+.prod{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.pimg{width:96px;height:96px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:40px;border:1px solid var(--line)}
+.prod h2{margin:0 0 4px;font-size:21px}
+.prod p{margin:4px 0;color:var(--mute);font-size:14px}
+.tags span{display:inline-block;margin:6px 6px 0 0;padding:4px 10px;border-radius:999px;background:#0d1730;border:1px solid var(--line);font-size:13px}
+#log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;max-height:240px;overflow:auto;color:#b7c6e6;line-height:1.7}
+#log .c{color:var(--good)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat div{background:#0d1730;border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:28px;margin-top:4px}
+.stat small{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.bar{display:grid;grid-template-columns:230px 1fr 60px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar i{display:block;height:20px;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.7px}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:10px 0 16px}
+.flow div{flex:1;min-width:150px;background:#0d1730;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--mute)}
+.flow b{display:block;color:var(--text);margin-bottom:4px;font-size:14px}
+.flow .ok{border-color:var(--good)}
+p.note{color:var(--mute);font-size:13px;line-height:1.55}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>Walk to the shelf early, but only when sure</h1><p>Team Neuronexus &middot; AgentX Round 1 &middot; Anticipatory Commerce agent</p></div>
+  <nav><button id="n-live" class="on">Live demo</button><button id="n-res">Results</button><button id="n-how">How it works</button></nav>
+</header>
+
+<main id="t-live">
+  <section class="card">
+    <h3>Type or speak a shopping request</h3>
+    <div class="row">
+      <input id="req" autocomplete="off" placeholder="e.g. black Pacevo running shoes size nine under four thousand please">
+      <button class="mic" id="mic" title="Speak (Chrome or Edge)">&#127908;</button>
+      <button class="primary" id="run">&#9654; Play</button>
+    </div>
+    <div class="ex" id="ex"></div>
+    <div class="row opts">
+      <label><input type="checkbox" id="live"> live as I type</label>
+      <label><input type="checkbox" id="cue" checked> correction check</label>
+      <label><input type="checkbox" id="safe"> safe mode</label>
+      <label>speed <input type="range" id="speed" min="120" max="1200" value="520"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>The request, word by word</h3>
+    <div id="words"></div>
+    <div class="lanes">
+      <div class="lane"><span>Waits for the end</span><div class="track"><div class="dot" id="d-base" style="left:100%;background:var(--mute)"></div></div></div>
+      <div class="lane"><span>Our agent</span><div class="track"><div class="dot" id="d-ours" style="left:0%;background:var(--acc)"></div></div></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card"><h3>What the agent reads</h3>
+      <div class="slots" id="slots"></div>
+      <p class="note" style="margin:12px 0 0">The whole request so far is re-read on every word, so the last mention of a slot wins and corrections need no undo.</p>
+    </section>
+    <section class="card"><h3>Confidence to commit</h3>
+      <div id="conf">0.00</div>
+      <div class="gauge"><i id="gfill"></i><u></u></div>
+      <div class="gnum"><span>0</span><span style="color:var(--warn)">commit at 0.95</span><span>1</span></div>
+      <div id="why">Press Play to start.</div>
+      <div class="flags" id="flags"></div>
+    </section>
+  </div>
+
+  <section class="card" id="result" hidden></section>
+  <section class="card"><h3>Step log</h3><div id="log"></div></section>
+</main>
+
+<main id="t-res" hidden>
+  <section class="card"><h3>Public dev set, scored live by the organisers' evaluate.py</h3>
+    <div class="row" style="margin-bottom:12px"><label class="opts" style="display:flex;gap:6px;color:var(--mute)"><input type="checkbox" id="rsafe"> safe mode</label><button class="primary" id="reval" style="padding:8px 14px;font-size:14px">Run the evaluation again</button><span id="rstate" style="color:var(--mute);font-size:13px"></span></div>
+    <div class="stat" id="stat"></div>
+    <div id="bars" style="margin-top:18px"></div>
+  </section>
+  <section class="card"><h3>Other test sets we ran</h3><table id="other"></table>
+    <p class="note">Dev numbers above are recomputed when you open this tab. The other rows come from our own runs and are in the README, with the commands to reproduce them. The hard sets were written by us and an LLM, so they test the parser, not the hidden set.</p></section>
+</main>
+
+<main id="t-how" hidden>
+  <section class="card"><h3>How the agent decides</h3>
+    <div class="flow">
+      <div><b>1. Next word</b>arrives from the shopper</div>
+      <div><b>2. Parse everything so far</b>category, colour, size, brand, budget, plus three flags</div>
+      <div><b>3. Confidence</b>0 if the reading is unstable, else 1 minus a measured risk</div>
+      <div><b>4. One counted search</b>k=2: exactly one product?</div>
+      <div class="ok"><b>5. Commit</b>then re-check at the end</div>
+    </div>
+    <p class="note"><b>Flags.</b> A correction cue ("oops", "I mean") is open and its new value has not arrived. The last word may be half a phrase ("extra", "two"). A negation ("not black") waits for its positive. A token looks like a mangled brand. Any of these sets confidence to 0.</p>
+    <p class="note"><b>Risk.</b> Measured on dev prefixes: about 7% right after a filter word, about 2.5% one word later. We commit at 0.95, so we normally wait one word after the last filter word.</p>
+    <p class="note"><b>No language model.</b> Every commit traces to a reading, a score and one search. Runs on a CPU at about 0.4 ms per word.</p>
+    <p class="note"><b>Known limit.</b> A correction that arrives after one product already matched cannot be seen coming. That is where our two wrong commits on the dev set come from.</p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const EXAMPLES = [
+  ["Normal request", "black Pacevo running shoes size nine under four thousand please", {}],
+  ["Correction (oops)", "Zentrail running shoes size 7 navy oops black under six thousand please", {}],
+  ["Same, check OFF", "Zentrail running shoes size 7 navy oops black under six thousand please", {cue:false}],
+  ["Hindi-English", "mujhe Loomsy ka laal t shirt large chahiye, saadhe teen hazaar tak", {}],
+  ["Budget last", "Strydo slides in navy, size 7, within Rs. 1500 please", {}],
+];
+const SLOTS = [["category","Category"],["colour","Colour"],["size","Size"],["brand","Brand"],["max_price","Budget"]];
+const COL = {black:"#111",white:"#eee",red:"#d33",blue:"#37c",navy:"#123a7a",grey:"#888",green:"#2a8",olive:"#6b7a2a",maroon:"#7a1f2b",beige:"#d8c7a3",brown:"#7a5230",yellow:"#e8c53a",pink:"#e88aa8",tan:"#c49a6c",gold:"#d4af37",silver:"#bbb"};
+let data = null, timer = null, gold = null;
+
+// ---------- tabs
+for (const t of ["live","res","how"]) $("n-"+t).onclick = () => {
+  for (const u of ["live","res","how"]) { $("t-"+u).hidden = u !== t; $("n-"+u).classList.toggle("on", u === t); }
+  if (t === "res") loadEval();
+};
+
+// ---------- examples
+EXAMPLES.forEach(([label, text, o]) => {
+  const b = document.createElement("button"); b.textContent = label;
+  b.onclick = () => { $("req").value = text; $("cue").checked = o.cue !== false; gold = null; play(); };
+  $("ex").appendChild(b);
+});
+const rb = document.createElement("button"); rb.textContent = "\u{1F3B2} Random dev request";
+rb.onclick = async () => { const r = await (await fetch("/api/random")).json(); $("req").value = r.text; gold = r.gold; $("cue").checked = true; play(); };
+$("ex").appendChild(rb);
+
+// ---------- run
+async function call(text) {
+  const res = await fetch("/api/run", {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({text, safe: $("safe").checked, cue_check: $("cue").checked, gold})});
+  return res.json();
+}
+async function play() {
+  clearTimeout(timer);
+  const text = $("req").value.trim();
+  if (!text) return;
+  data = await call(text);
+  if (data.error) { $("why").textContent = data.error; return; }
+  reset();
+  let i = 0;
+  const tick = () => {
+    show(i + 1, true);
+    i++;
+    if (i < data.steps.length) timer = setTimeout(tick, +$("speed").value); else finish();
+  };
+  tick();
+}
+async function instant() {
+  clearTimeout(timer);
+  const text = $("req").value.trim();
+  if (!text) { reset(); return; }
+  data = await call(text);
+  if (data.error) return;
+  show(data.steps.length, false);
+  finish();
+}
+$("run").onclick = play;
+$("req").addEventListener("keydown", e => { if (e.key === "Enter") { gold = null; play(); } });
+$("req").addEventListener("input", () => { gold = null; if ($("live").checked) instant(); });
+for (const id of ["cue","safe"]) $(id).onchange = () => { if ($("live").checked) instant(); };
+
+// ---------- rendering
+function reset() {
+  $("words").innerHTML = ""; $("log").innerHTML = ""; $("result").hidden = true;
+  $("d-ours").style.left = "0%"; renderSlots({}, null);
+  setGauge(0); $("why").textContent = "Reading the request..."; $("flags").innerHTML = "";
+}
+function renderSlots(f, prev) {
+  $("slots").innerHTML = "";
+  SLOTS.forEach(([k, label]) => {
+    const v = f[k], d = document.createElement("div");
+    d.className = "slot" + (v == null ? " empty" : "");
+    if (prev && prev[k] !== v && v != null) d.classList.add("flash");
+    const sw = (k === "colour" && v && COL[v]) ? `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${COL[v]};border:1px solid #fff4;margin-right:6px"></span>` : "";
+    d.innerHTML = `<small>${label}</small><b>${v == null ? "\u00b7" : sw + (k === "max_price" ? "\u2264 " + v : v)}</b>`;
+    $("slots").appendChild(d);
+  });
+}
+function setGauge(c) {
+  $("conf").textContent = c.toFixed(2);
+  const g = $("gfill"); g.style.width = (c * 100) + "%";
+  g.style.background = c >= 0.95 ? "var(--good)" : c > 0 ? "var(--warn)" : "var(--mute)";
+}
+function show(n, animate) {
+  const steps = data.steps;
+  const s = steps[n - 1], prev = n > 1 ? steps[n - 2].filters : {};
+  const box = $("words"); box.innerHTML = "";
+  const ca = data.commit_at;
+  steps.slice(0, n).forEach((st, idx) => {
+    const w = document.createElement("span");
+    w.className = "w" + (idx === n - 1 ? " cur" : "") + (ca && st.i === ca ? " commit" : "") + (ca && st.i > ca ? " saved" : "");
+    w.textContent = st.word;
+    if (!animate) w.style.animation = "none";
+    box.appendChild(w);
+  });
+  renderSlots(s.filters, animate ? prev : null);
+  setGauge(s.confidence);
+  $("why").textContent = s.why;
+  const F = [["pending","half a phrase?"],["cue_open","correction open"],["neg_open","negation open"],["suspect","odd token"]];
+  $("flags").innerHTML = F.map(([k, t]) => `<span class="flag${s.flags[k] ? " on" : ""}">${t}</span>`).join("") + `<span class="flag">words since last filter: ${Math.min(s.since, 99)}</span>`;
+  $("d-ours").style.left = (ca && n >= ca ? (ca / steps.length) * 100 : (n / steps.length) * 100 * (ca ? 1 : 0.999)) + "%";
+  if (!ca || n < ca) $("d-ours").style.background = "var(--acc)"; else $("d-ours").style.background = "var(--good)";
+  const L = $("log"); L.innerHTML = "";
+  steps.slice(0, n).forEach(st => {
+    const line = document.createElement("div");
+    line.className = st.commit ? "c" : "";
+    line.textContent = `#${String(st.i).padStart(2, "0")} ${st.word.padEnd(14)} conf ${st.confidence.toFixed(2)}${st.searches ? "  search x" + st.searches : ""}${st.commit ? "  COMMIT " + st.commit : ""}`;
+    L.appendChild(line);
+  });
+  L.scrollTop = L.scrollHeight;
+}
+function prodCard(p) {
+  if (!p) return "<p class='note'>No product found.</p>";
+  const bg = COL[p.colour] || "#335";
+  return `<div class="prod"><div class="pimg" style="background:${bg}33">${emoji(p.category)}</div><div>
+    <h2>${p.title}</h2><p>${p.description || ""}</p>
+    <div class="tags"><span>${p.product_id}</span><span>${p.category}</span><span>${p.colour}</span>${p.size ? `<span>size ${p.size}</span>` : ""}<span>${p.brand}</span><span>Rs. ${p.price}</span></div></div></div>`;
+}
+function emoji(c) { return ({"running shoes":"\u{1F45F}","sneakers":"\u{1F45F}","sandals":"\u{1FA74}","jeans":"\u{1F456}","track pants":"\u{1F456}","hoodies":"\u{1F9E5}","t-shirts":"\u{1F455}","shirts":"\u{1F454}","kurtas":"\u{1F458}","dresses":"\u{1F457}","jackets":"\u{1F9E5}","backpacks":"\u{1F392}","caps":"\u{1F9E2}","headphones":"\u{1F3A7}","watches":"\u231A","wallets":"\u{1F45B}"})[c] || "\u{1F6CD}"; }
+function finish() {
+  const v = data.verdict, cls = v.kind === "early" ? "v-early" : v.kind === "wrong" ? "v-wrong" : "v-late";
+  let extra = "";
+  if (data.correct !== null) extra = `<p class="note">Compared with the dataset's own answer (${data.gold.product_id}): <b style="color:${data.correct ? "var(--good)" : "var(--bad)"}">${data.correct ? "matches" : "does NOT match"}</b>.</p>`;
+  const r = $("result");
+  r.hidden = false;
+  r.innerHTML = `<h3>Result</h3><span class="verdict ${cls}">${v.text}</span>${v.kind === "wrong" && data.commit ? `<p class="note">It showed: <b>${data.commit.title}</b>. The right answer is:</p>` : ""}${prodCard(data.final)}${extra}
+    <p class="note">Searches used: ${data.searches}. Confidence threshold: ${data.tau}.${data.safe ? " Safe mode was on." : ""}${data.cue_check ? "" : " Correction check was OFF."}</p>`;
+  $("d-ours").style.left = (data.commit_at ? (data.commit_at / data.words.length) * 100 : 100) + "%";
+  $("d-ours").style.background = v.kind === "wrong" ? "var(--bad)" : v.kind === "early" ? "var(--good)" : "var(--warn)";
+  const cur = document.querySelector(".w.cur"); if (cur) cur.classList.remove("cur");
+}
+
+// ---------- voice (Chrome / Edge Web Speech API; needs a microphone and an internet connection)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+$("mic").onclick = () => {
+  if (!SR) { alert("Voice input needs Chrome or Edge. You can still type."); return; }
+  if (rec) { rec.stop(); return; }
+  rec = new SR(); rec.lang = "en-IN"; rec.interimResults = true; rec.continuous = true;
+  $("mic").classList.add("rec"); $("live").checked = true; gold = null;
+  rec.onresult = e => { let t = ""; for (const r of e.results) t += r[0].transcript + " "; $("req").value = t.trim(); instant(); };
+  rec.onend = () => { rec = null; $("mic").classList.remove("rec"); };
+  rec.onerror = () => { rec = null; $("mic").classList.remove("rec"); };
+  rec.start();
+};
+
+// ---------- results tab
+async function loadEval() {
+  $("rstate").textContent = "running the evaluation...";
+  const e = await (await fetch("/api/dev_eval" + ($("rsafe").checked ? "?safe=1" : ""))).json();
+  $("rstate").textContent = e.safe ? "safe mode" : "default settings";
+  $("stat").innerHTML = [["Score", e.score], ["Baseline", e.baseline], ["Accuracy", e.accuracy.toFixed(3)], ["Wrong commits", e.wrong_commits + " of " + e.requests], ["Searches per request", e.searches], ["Earliness", e.early_share + "% (best " + e.oracle_share + "%)"]]
+    .map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`).join("");
+  const rows = [["Baseline (waits for the end)", e.baseline, "var(--mute)"], ["Our agent", e.score, "var(--acc)"], ["Best possible (knows the future)", e.best_possible, "#6c7da6"]];
+  $("bars").innerHTML = rows.map(([a, v, c]) => `<div class="bar"><span>${a}</span><span><i style="width:${v * 1.6}%;background:${c}"></i></span><b>${v}</b></div>`).join("");
+  $("other").innerHTML = "<tr><th>Test set</th><th>Ours</th><th>Baseline</th><th>Wrong commits</th></tr>" + e.other.map(o => `<tr><td>${o.set}</td><td>${o.ours}</td><td>${o.baseline}</td><td>${o.wrong}</td></tr>`).join("");
+}
+$("reval").onclick = loadEval;
+$("rsafe").onchange = loadEval;
+reset();
+</script>
+</body>
+</html>
